@@ -1,35 +1,44 @@
+
 class DriverAccount:
-    def __init__(self, name, vehicle_plate):
+    def __init__(self, name, vehicle_plate, rating, total_trips):
         self.name = name
         self.vehicle_plate = vehicle_plate
-        self._rating = 0.0
-        self._total_trips = 0
+        self.rating = rating
+        self.total_trips = total_trips
 
     def add_rating(self, new_rating):
-        if new_rating < 1.0 or new_rating > 5.0:
-            raise ValueError("Invalid rating!")
+        if 0 <= new_rating <= 5:
+            total_rating = self.rating * self.total_trips
+            total_rating += new_rating
+            self.total_trips += 1
+            self.rating = total_rating / self.total_trips
+        else:
+            print("Invalid rating!")
 
-        total_rating = self._rating * self._total_trips
-        self._total_trips += 1
-        self._rating = (total_rating + new_rating) / self._total_trips
+    def increment_total_trips(self):
+        self.total_trips += 1
 
     def get_rating_info(self):
-        return (
-            f"Driver: {self.name}, Vehicle Plate: {self.vehicle_plate}, "
-            f"Rating: {self._rating:.2f}, Total Trips: {self._total_trips}"
-        )
+        return f"Driver: {self.name}, Vehicle Plate: {self.vehicle_plate}, Rating: {self.rating:.2f}, Total Trips: {self.total_trips}"
 
 
-# User input
-name = input("Enter driver name: ")
-vehicle_plate = input("Enter vehicle plate: ")
+driver1 = DriverAccount("Jerolf E. Matas", "ABC-123", 5.0, 10)
+driver2 = DriverAccount("Mark Jason Saratao", "DEF-456", 4.8, 15)
+driver3 = DriverAccount("Ading Balleres", "GHI-789", 4.9, 20)
 
-driver = DriverAccount(name, vehicle_plate)
+driver1.add_rating(4.0)
+driver1.add_rating(5.0)
 
-trips = int(input("Enter number of trips to rate: "))
+driver2.add_rating(5.0)
+driver2.add_rating(4.0)
 
-for i in range(trips):
-    rating = float(input(f"Enter rating for trip {i + 1} (1-5): "))
-    driver.add_rating(rating)
+driver3.add_rating(3.0)
+driver3.add_rating(5.0)
 
-print("\n" + driver.get_rating_info())
+driver1.increment_total_trips()
+driver2.increment_total_trips()
+driver3.increment_total_trips()
+
+print(driver1.get_rating_info())
+print(driver2.get_rating_info())
+print(driver3.get_rating_info())
