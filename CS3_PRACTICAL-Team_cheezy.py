@@ -47,3 +47,9 @@ try:
     driver1.add_rating(10.0)
 except ValueError as e:
     print(e)
+
+
+try:
+    driver1.add_rating(10.0)
+except ValueError as e:
+    print(e)
