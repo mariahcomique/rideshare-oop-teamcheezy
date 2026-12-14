@@ -1,6 +1,6 @@
 from standard_ride import StandardRide
 from premium_ride import PremiumRide
-from dispatcher import RideDispatcher
+from ride_dispatcher import RideDispatcher
 
 def main():
     ride1 = StandardRide(distance=5.0)
