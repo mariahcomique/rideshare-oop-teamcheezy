@@ -1,8 +1,12 @@
 
-
-class DriverAccount:
-    def __init__(self, name, vehicle_plate):
+class User:
+    def __init__(self, name):
         self.name = name
+
+
+class DriverAccount(User):
+    def __init__(self, name, vehicle_plate):
+        super().__init__(name)
         self.vehicle_plate = vehicle_plate
         self.__rating = 5.0
         self.__total_trips = 0
